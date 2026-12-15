@@ -1,0 +1,15 @@
+{
+  "required": true,
+  "package": "io.sakura.subseries.platform.java.mixin",
+  "refmap": "sakura-subseries.refmap.json",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "MinecraftClientMixin"
+  ],
+  "client": [
+    "ClientPlayerInteractionManagerMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

@@ -11,8 +11,10 @@ OUT="out"
 rm -rf "$OUT"
 mkdir -p "$OUT"
 find core modules-legit modules-ghost modules-anarchy-bedrock modules-anarchy-java \
-     modules-modern-bedrock modules-modern-java platform-java platform-bedrock selftest \
+     modules-modern-bedrock modules-modern-java selftest \
      -name '*.java' > "$OUT/sources.txt"
+# platform-java needs the Minecraft/Fabric classpath (Fabric Loom); it builds with ./gradlew build.
+# platform-bedrock is a shape too; it is not compiled here until a host is available.
 
 echo "compiling $(wc -l < "$OUT/sources.txt") files"
 "$JAVAC" -encoding UTF-8 -Xlint:all -Xlint:-serial -d "$OUT" "@$OUT/sources.txt"

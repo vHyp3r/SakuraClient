@@ -1,3 +1,14 @@
+pluginManagement {
+    repositories {
+        maven("https://maven.fabricmc.net/")
+        mavenCentral()
+        gradlePluginPortal()
+    }
+    plugins {
+        id("fabric-loom") version "1.12.1"
+    }
+}
+
 rootProject.name = "sakura-subseries"
 
 include(

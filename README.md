@@ -62,9 +62,12 @@ Gradle, needed once you add the Minecraft dependency:
 - The framework is complete and tested: registration, risk and target checks, settings, config
   save and load, keybinds, chat commands, HUD drawing calls, tick and render loop.
 - Every module file is written, with its settings and its tick logic.
-- `platform-java` and `platform-bedrock` are **shapes, not working ports**. Each method that needs
-  the game throws `UnsupportedOperationException` with its own name, so nothing pretends to work.
-  The comments in those two bridges say which game call fills each method.
+- `platform-java` is wired to a real Fabric 1.21.4 mod: Loom build, `fabric.mod.json`, two mixins,
+  and a `JavaBridge` that calls real game classes for movement, rotation, attack, inventory, chat
+  and HUD. Some bridge methods are still stubs for now (`useItem`, `placeBlock`, `breakBlock`,
+  `sendPacket`, `hasSupport`, `entities`, `setZoom`, `ping`) and need in-game verification.
+- `platform-bedrock` is still a **shape, not a working port**. Each method that needs the game
+  throws `UnsupportedOperationException` with its own name, so nothing pretends to work.
 - Only one edition runs at a time. The module list is filtered by target.
 
 ## Before you use this on a server

@@ -26,6 +26,11 @@ Both shapes implement `BedrockSession` and hand it to `BedrockBridge`:
 The host is native and the bridge is Java. One small call layer (JNI, or a local socket) lets the
 host call the bridge and the bridge call back into the host.
 
+The parallel `native-bedrock/` project contains C++17 versions of the Bedrock module packs and a
+native `ClientBridge` contract. It builds independently, but it does not yet implement the game
+hooks, packet layer, or host ABI described below. A native host must implement that contract
+before the C++ modules can run in-game.
+
 `BedrockBridge` today overrides only 5 methods (`setRotation`, `placeBlock`, `breakBlock`,
 `entities`, `sendPacket`). The other `ClientBridge` methods still throw. They need overrides too,
 backed by the host calls below.
